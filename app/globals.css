@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4f5ef;
+  --paper-strong: #eaede3;
+  --ink: #08231e;
+  --ink-soft: #123c33;
+  --muted: #66756f;
+  --line: #d8ddd3;
+  --lime: #d7fb6f;
+  --teal: #4fceb0;
+  --teal-dark: #0b7c68;
+  --orange: #ff8d5c;
+  --focus: #0b7c68;
+  --danger: #c14949;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--lime); color: var(--ink); }
+
+.font-display {
+  font-family: "Arial Rounded MT Bold", Inter, "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.grid-surface {
+  background-image:
+    linear-gradient(rgba(8, 35, 30, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 35, 30, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.soft-noise {
+  background-image: radial-gradient(rgba(8, 35, 30, 0.06) 0.75px, transparent 0.75px);
+  background-size: 7px 7px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
